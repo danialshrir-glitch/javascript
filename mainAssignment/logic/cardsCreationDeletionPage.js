@@ -12,39 +12,92 @@ const peopleHonorifics = [
     "Esquire",
 ];
 const minNameLen = 2;
+const CreationDeletionPageCardsFields = Object.freeze({
+    NAME: "name",
+    EMAIL: "email",
+});
 const allowedNameChars = /^[a-zA-Z 0-9\s\.\']+$/;
 const cardCreationButton = document.querySelector("#cards-creation-deletion-page button");
 const creationDeletionForm = document.querySelector("#cards-creation-deletion-page form");
 const boxesSection = document.getElementById("all-cards");
 const allCards = boxesSection.querySelectorAll("div");
-const DisplayModes = Object.freeze({
-    BLOCK: "block",
-    NONE: "none",
-});
 let count = 0;
 
 if (allCards) {
     count = allCards.length;
 }
 
-function validateEmail(email) {
+const createCard = (cardData, cardId) => {
+    let name = "",
+        email = "";
+
+    if (cardData.hasOwnProperty(CreationDeletionPageCardsFields.NAME)) {
+        name = cardData.name;
+    }
+
+    if (cardData.hasOwnProperty(CreationDeletionPageCardsFields.EMAIL)) {
+        email = cardData.email;
+    }
+
+    const section = document.getElementById("all-cards");
+    const cardBox = document.createElement("div");
+    cardBox.classList.add("card");
+    cardBox.id = `card-${cardId}`;
+
+    const nameField = document.createElement("p");
+    const emailField = document.createElement("p");
+    nameField.textContent = `Name: ${name}`;
+    emailField.textContent = `Email: ${email}`;
+    cardBox.appendChild(nameField);
+    cardBox.appendChild(emailField);
+
+    const delBtn = document.createElement("button");
+    delBtn.classList.add("del");
+    delBtn.textContent = "X";
+    delBtn.addEventListener("click", () => deleteCard(cardBox.id));
+    cardBox.appendChild(delBtn);
+
+    cardBox.addEventListener("mouseleave", () => {
+        delBtn.style.display = "none";
+    });
+    cardBox.addEventListener("mouseenter", () => {
+        delBtn.style.display = "block";
+    });
+    section.appendChild(cardBox);
+};
+
+const showAllCards = () => {
+    let count = 0;
+    const storedCardsDataString = localStorage.getItem("cards-data");
+    const cards = JSON.parse(storedCardsDataString);
+
+    if (!cards) {
+        return;
+    }
+
+    cards.forEach((card) => {
+        createCard(card, count);
+    });
+};
+
+const validateEmail = (email) => {
     const pattern = /^[^\s@]+@[^\s@]+\.[^/s@]+$/;
     return pattern.test(String(email));
-}
+};
 
-function startsWithATitle(name) {
+const startsWithATitle = (name) => {
     let honorific = String(name).split(" ")[0];
     const firstLetter = honorific[0];
     honorific = `${firstLetter.toUpperCase()}${honorific.slice(1)}`;
-    return peopleHonorifics.some((PEOPLE_HONORIFICS) => PEOPLE_HONORIFICS === honorific);
-}
+    return peopleHonorifics.some((title) => title === honorific);
+};
 
-function validateName(name) {
+const validateName = (name) => {
     const nameLen = String(name).length;
     return nameLen >= minNameLen && allowedNameChars.test(name);
-}
+};
 
-function saveDataFromCards(className) {
+const saveDataFromCards = (className) => {
     const cardsDataArray = [];
     const cards = document.getElementsByClassName(String(className));
 
@@ -65,11 +118,13 @@ function saveDataFromCards(className) {
 
     const cardsDataString = JSON.stringify(cardsDataArray);
     localStorage.setItem("cards-data", cardsDataString);
-}
+};
 
 const createNewCard = () => {
     let fullName = document.getElementById("full-name").value;
     const email = document.getElementById("email").value;
+    console.log(`Name: ${fullName}`);
+    console.log(`Email: ${email}`);
     const errorPara = document.getElementById("error-message-creation");
 
     if (fullName === "" || email === "") {
@@ -140,4 +195,5 @@ const deleteCard = (cardId) => {
     saveDataFromCards(cardClassName);
 };
 
+showAllCards();
 cardCreationButton.addEventListener("click", createNewCard);
