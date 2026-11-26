@@ -24,7 +24,7 @@
     flex-wrap: wrap;
 }
 
-#cards-creation-deletion-page section .card {
+.card {
     border: 2px solid black;
     border-radius: 10px;
     width: fit-content;
@@ -38,7 +38,7 @@
     position: relative;
 }
 
-#cards-creation-deletion-page section button .del {
+.del {
     border: 2px solid black;
     border-radius: 10px;
     color: red;
