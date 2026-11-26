@@ -15,7 +15,7 @@ const Colors = Object.freeze({
 
 const isPalindrome = (str) => {
     return str === str.split("").reverse().join("");
-}
+};
 
 const isPrime = (num) => {
     const boundary = Math.floor(Math.sqrt(num));
@@ -27,7 +27,7 @@ const isPrime = (num) => {
     }
 
     return num > 1;
-}
+};
 
 const isValidPassword = (password) => {
     const oneUpperOneLowerOneDigit = /[a-zA-Z0-9]/;
@@ -36,7 +36,7 @@ const isValidPassword = (password) => {
     return (
         password.length >= minPasswordLength && oneUpperOneLowerOneDigit.test(password) && oneSpecialChar.test(password)
     );
-}
+};
 
 const isUnique = (str) => {
     if (str.length > maxChar) {
@@ -60,7 +60,7 @@ const isUnique = (str) => {
     }
 
     return true;
-}
+};
 
 const isValid = (algorithm, input) => {
     switch (algorithm) {
@@ -75,13 +75,13 @@ const isValid = (algorithm, input) => {
         default:
             return false;
     }
-}
+};
 
 const checkAlgorithm = () => {
     const chosenAlgorithm = availableAlgorithms.value;
     const input = userInput.value;
     userInput.style.color = isValid(chosenAlgorithm, input) ? Colors.GREEN : Colors.RED;
-}
+};
 
 availableAlgorithms.addEventListener("change", checkAlgorithm);
 userInput.addEventListener("input", checkAlgorithm);
