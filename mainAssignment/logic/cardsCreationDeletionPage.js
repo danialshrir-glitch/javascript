@@ -1,3 +1,4 @@
+const MIN_NAME_LEN = 2;
 const peopleHonorifics = [
     "Mr.",
     "Mister",
@@ -11,16 +12,15 @@ const peopleHonorifics = [
     "Esq.",
     "Esquire",
 ];
-const minNameLen = 2;
-const CreationDeletionPageCardsFields = Object.freeze({
-    NAME: "name",
-    EMAIL: "email",
-});
 const allowedNameChars = /^[a-zA-Z 0-9\s\.\']+$/;
 const cardCreationButton = document.querySelector("#cards-creation-deletion-page button");
 const creationDeletionForm = document.querySelector("#cards-creation-deletion-page form");
 const boxesSection = document.getElementById("all-cards");
 const allCards = boxesSection.querySelectorAll("div");
+const CreationDeletionPageCardsFields = Object.freeze({
+    NAME: "name",
+    EMAIL: "email",
+});
 let count = 0;
 
 if (allCards) {
@@ -94,7 +94,7 @@ const startsWithATitle = (name) => {
 
 const validateName = (name) => {
     const nameLen = String(name).length;
-    return nameLen >= minNameLen && allowedNameChars.test(name);
+    return nameLen >= MIN_NAME_LEN && allowedNameChars.test(name);
 };
 
 const saveDataFromCards = (className) => {
