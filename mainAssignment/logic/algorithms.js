@@ -30,11 +30,10 @@ const isPrime = (num) => {
 };
 
 const isValidPassword = (password) => {
-    const oneUpperOneLowerOneDigit = /[a-zA-Z0-9]/;
-    const oneSpecialChar = /[!@#$%^&*()\-+={}[\]:;"'<>,.?\/|\\]/;
+    const oneUpperOneLowerOneDigitOneSpecial = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\W)/;
 
     return (
-        password.length >= minPasswordLength && oneUpperOneLowerOneDigit.test(password) && oneSpecialChar.test(password)
+        password.length >= minPasswordLength && password.match(oneUpperOneLowerOneDigitOneSpecial)
     );
 };
 
