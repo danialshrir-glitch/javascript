@@ -17,6 +17,10 @@ const cardCreationButton = document.querySelector("#cards-creation-deletion-page
 const creationDeletionForm = document.querySelector("#cards-creation-deletion-page form");
 const boxesSection = document.getElementById("all-cards");
 const allCards = boxesSection.querySelectorAll("div");
+const DisplayModes = Object.freeze({
+    BLOCK: "block",
+    NONE: "none",
+});
 let count = 0;
 
 if (allCards) {
@@ -67,14 +71,10 @@ const createNewCard = () => {
     let fullName = document.getElementById("full-name").value;
     const email = document.getElementById("email").value;
     const errorPara = document.getElementById("error-message-creation");
-    const DisplayModes = Object.freeze({
-        BLOCK: "block",
-        NONE: "none",
-    });
 
     if (fullName === "" || email === "") {
         errorPara.textContent = "Not all fields are filled. Please enter input to both fields.";
-        errorPara.style.display = "block";
+        errorPara.style.display = DisplayModes.BLOCK;
         return;
     }
 
@@ -121,10 +121,10 @@ const createNewCard = () => {
 
     cardBox.appendChild(delBtn);
     cardBox.addEventListener("mouseleave", () => {
-        delBtn.style.display = "none";
+        delBtn.style.display = DisplayModes.NONE;
     });
     cardBox.addEventListener("mouseenter", () => {
-        delBtn.style.display = "block";
+        delBtn.style.display = DisplayModes.BLOCK;
     });
     section.appendChild(cardBox);
 
