@@ -1,5 +1,9 @@
 const pageIdHeaderLen = 5;
 const navBtnsList = document.querySelectorAll("header button");
+const DisplayModes = Object.freeze({
+    BLOCK: "block",
+    NONE: "none",
+});
 
 const hidePreviousShowNew = (e) => {
     const curId = e.target.id;
@@ -8,7 +12,7 @@ const hidePreviousShowNew = (e) => {
         const curButtonId = button.getAttribute("id");
         const pageId = curButtonId.slice(pageIdHeaderLen);
         const matchingElement = document.getElementById(pageId);
-        matchingElement.style.display = curButtonId === curId ? "block" : "none";
+        matchingElement.style.display = curButtonId === curId ? DisplayModes.BLOCK : DisplayModes.NONE;
     }
 };
 
