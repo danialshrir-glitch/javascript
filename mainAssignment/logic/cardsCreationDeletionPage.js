@@ -18,8 +18,8 @@ const creationDeletionForm = document.querySelector("#cards-creation-deletion-pa
 const boxesSection = document.getElementById("all-cards");
 const allCards = boxesSection.querySelectorAll("div");
 const CreationDeletionPageCardsFields = Object.freeze({
-    NAME: "name",
-    EMAIL: "email",
+    Name: "name",
+    Email: "email",
 });
 let count = 0;
 
@@ -31,11 +31,11 @@ const createCard = (cardData, cardId) => {
     let name = "",
         email = "";
 
-    if (cardData.hasOwnProperty(CreationDeletionPageCardsFields.NAME)) {
+    if (cardData.hasOwnProperty(CreationDeletionPageCardsFields.Name)) {
         name = cardData.name;
     }
 
-    if (cardData.hasOwnProperty(CreationDeletionPageCardsFields.EMAIL)) {
+    if (cardData.hasOwnProperty(CreationDeletionPageCardsFields.Email)) {
         email = cardData.email;
     }
 
@@ -129,7 +129,7 @@ const createNewCard = () => {
 
     if (fullName === "" || email === "") {
         errorPara.textContent = "Not all fields are filled. Please enter input to both fields.";
-        errorPara.style.display = DisplayModes.BLOCK;
+        errorPara.style.display = DisplayModes.Block;
         return;
     }
 
@@ -140,19 +140,19 @@ const createNewCard = () => {
 
     if (!validateEmail(email)) {
         errorPara.textContent = "Email field is invalid. Please enter a valid email address.";
-        errorPara.style.display = DisplayModes.BLOCK;
+        errorPara.style.display = DisplayModes.Block;
         return;
     }
 
     if (!validateName(fullName)) {
         errorPara.textContent =
             "Name field is invalid. Name should be at least 2 characters long and contain only letters, spaces, dots and apostrophes.";
-        errorPara.style.display = DisplayModes.BLOCK;
+        errorPara.style.display = DisplayModes.Block;
         return;
     }
 
     errorPara.textContent = "";
-    errorPara.style.display = DisplayModes.NONE;
+    errorPara.style.display = DisplayModes.None;
 
     count++;
     const section = document.getElementById("all-cards");
@@ -176,10 +176,10 @@ const createNewCard = () => {
 
     cardBox.appendChild(delBtn);
     cardBox.addEventListener("mouseleave", () => {
-        delBtn.style.display = DisplayModes.NONE;
+        delBtn.style.display = DisplayModes.None;
     });
     cardBox.addEventListener("mouseenter", () => {
-        delBtn.style.display = DisplayModes.BLOCK;
+        delBtn.style.display = DisplayModes.Block;
     });
     section.appendChild(cardBox);
 
