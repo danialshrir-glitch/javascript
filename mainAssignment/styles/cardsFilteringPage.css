@@ -19,3 +19,17 @@
     display: flex;
     flex-wrap: wrap;
 }
+
+.card-data {
+    border: 2px solid black;
+    border-radius: 10px;
+    width: fit-content;
+    height: fit-content;
+    inline-size: fit-content;
+    block-size: fit-content;
+    margin-bottom: 10px;
+    margin-right: 10px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
