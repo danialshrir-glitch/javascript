@@ -1,5 +1,5 @@
 const MIN_NAME_LENGTH = 2;
-const tenCards = [
+const cardsToFilter = [
     {
         age: 16,
         name: "yossi",
@@ -106,10 +106,9 @@ const form = document.getElementById("filtering-menu");
 const resetButton = document.getElementById("reset");
 const filteringSelect = document.getElementById("filter-select");
 const searchBar = document.getElementById("search-bar");
-const tenCardsString = JSON.stringify(tenCards);
 const searchBarInput = document.getElementById("search-bar");
 const findButton = document.getElementById("find");
-const section = document.getElementById("ten-cards");
+const section = document.getElementById("filtered-cards");
 const reverseButton = document.getElementById("reverse");
 const sortButton = document.getElementById("sort");
 const IsAdminOptions = Object.freeze({
@@ -134,8 +133,7 @@ const AddressFilters = Object.freeze({
 
 const createFilteringPageCard = (card, section, id) => {
     const { age, name, admin, grades, address } = card;
-    const city = address.city;
-    const houseNumber = address.houseNumber;
+    const { city, houseNumber } = address;
 
     const cardBox = document.createElement("div");
     cardBox.classList.add("card-data");
@@ -183,9 +181,8 @@ const createFilteringPageCard = (card, section, id) => {
 
 const showCardsData = (cards) => {
     let count = 0;
-    const findButton = document.getElementById("find");
-    findButton.disabled = true;
 
+    findButton.disabled = true;
     filteringSelect.selectedIndex = 0;
     searchBar.value = "";
 
@@ -229,10 +226,7 @@ const enableButton = () => {
 };
 
 const filterCards = () => {
-    const tenCardsString = localStorage.getItem("ten-cards");
-    const tenCards = JSON.parse(tenCardsString);
-
-    if (!tenCards) {
+    if (!cardsToFilter) {
         return;
     }
 
@@ -245,7 +239,7 @@ const filterCards = () => {
     let filter = filteringSelect.value;
     const userInput = searchBarInput.value;
 
-    tenCards.forEach((card, index) => {
+    cardsToFilter.forEach((card, index) => {
         let cardFilterValue = card[filter];
 
         if (filter === AddressFilters.Grades) {
@@ -268,10 +262,7 @@ const filterCards = () => {
 };
 
 const reverseCards = () => {
-    const tenCardsString = localStorage.getItem("ten-cards");
-    const tenCards = JSON.parse(tenCardsString);
-
-    if (!tenCards) {
+    if (!cardsToFilter) {
         return;
     }
 
@@ -281,25 +272,22 @@ const reverseCards = () => {
         section.removeChild(div);
     }
 
-    const reversedTenCards = tenCards.toReversed();
+    const reversedCards = cardsToFilter.toReversed();
     let count = 0;
 
-    for (const card of reversedTenCards) {
+    for (const card of reversedCards) {
         createFilteringPageCard(card, section, count);
     }
 };
 
 const sortCards = () => {
-    const tenCardsString = localStorage.getItem("ten-cards");
-    const tenCards = JSON.parse(tenCardsString);
-
-    if (!tenCards) {
+    if (!cardsToFilter) {
         return;
     }
 
     const namesAndIds = [];
 
-    tenCards.forEach((card, index) => {
+    cardsToFilter.forEach((card, index) => {
         const cardNameAndId = {
             name: card.name,
             id: index,
@@ -317,14 +305,13 @@ const sortCards = () => {
 
     for (const nameAndId of namesAndIds) {
         const cardId = nameAndId.id;
-        const card = tenCards[cardId];
+        const card = cardsToFilter[cardId];
         createFilteringPageCard(card, section, cardId);
     }
 };
 
-localStorage.setItem("ten-cards", tenCardsString);
-showCardsData(tenCards);
-resetButton.addEventListener("click", () => showCardsData(tenCards));
+showCardsData(cardsToFilter);
+resetButton.addEventListener("click", () => showCardsData(cardsToFilter));
 
 enableButton();
 filteringSelect.addEventListener("change", enableButton);
