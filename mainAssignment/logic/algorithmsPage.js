@@ -23,7 +23,7 @@ const Colors = Object.freeze({
 });
 const EncrtyptionDecryptionButtonsIds = Object.freeze({
     Encryption: "encrypt",
-    Decryption: "decrypt"
+    Decryption: "decrypt",
 });
 
 const isPalindrome = (str) => {
