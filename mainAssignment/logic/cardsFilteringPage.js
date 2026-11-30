@@ -115,6 +115,10 @@ const IsAdminOptions = Object.freeze({
     Yes: "Yes",
     No: "No",
 });
+const IsAdminRealValues = Object.freeze({
+    True: "true",
+    False: "false",
+});
 const AvailableValues = Object.freeze({
     Age: "age",
     Name: "name",
@@ -127,8 +131,8 @@ const IsAdminValues = Object.freeze({
     False: "false",
 });
 const AddressFilters = Object.freeze({
-    Address: "address",
-    Grades: "grades",
+    City: "city",
+    HouseNumber: "houseNumber",
 });
 
 const createFilteringPageCard = (card, section, id) => {
@@ -207,7 +211,7 @@ const isAllowed = (chosenValue, userInput) => {
         case AvailableValues.Name:
             return userInput.length >= MIN_NAME_LENGTH && userInput.match(pattern);
         case AvailableValues.Admin:
-            return userInput === IsAdminOptions.TRUE || userInput === IsAdminOptions.FALSE;
+            return userInput === IsAdminRealValues.True || userInput === IsAdminRealValues.False;
         case AvailableValues.Grades:
             return userInput !== "" && !isNaN(Number(userInput));
         case AvailableValues.Address:
@@ -223,6 +227,23 @@ const enableButton = () => {
 
     const allowed = isAllowed(chosenValue, userInput);
     findButton.disabled = !allowed;
+};
+
+const displayable = (filter, cardFilterValue, userInput) => {
+    const loweredUserInput = userInput.toLowerCase();
+
+    switch (filter) {
+        case AvailableValues.Age:
+            const inputAge = Number(loweredUserInput);
+            const cardAge = cardFilterValue;
+            return inputAge < cardAge;
+        case AvailableValues.Grades:
+            const inputAvg = Number(loweredUserInput);
+            const cardAvg = cardFilterValue;
+            return inputAvg < cardAvg;
+        default:
+            return String(cardFilterValue) === String(loweredUserInput);
+    }
 };
 
 const filterCards = () => {
@@ -242,18 +263,19 @@ const filterCards = () => {
     cardsToFilter.forEach((card, index) => {
         let cardFilterValue = card[filter];
 
-        if (filter === AddressFilters.Grades) {
-            cardFilterValue = cardFilterValue.reduce((acc, a) => acc + a, 0) / card[filter].length;
+        if (filter === AvailableValues.Grades) {
+            cardFilterValue = cardFilterValue.reduce((acc, a) => acc + a, 0) / card[filter].length + 1;
         }
 
-        if (filter === AddressFilters.Address) {
-            cardFilterValue = isNaN(userInput) ? cardFilterValue.city : cardFilterValue.houseNumber;
+        if (filter === AvailableValues.Address) {
+            [filter, cardFilterValue] = isNaN(userInput)
+                ? [AddressFilters.City, cardFilterValue.city]
+                : [AddressFilters.HouseNumber, cardFilterValue.houseNumber];
         }
 
-        const userInputLower = userInput.toLowerCase();
-        const avgSmallerThanInput = Number(userInput) < cardFilterValue;
+        const acceptedDisplay = displayable(filter, cardFilterValue, userInput);
 
-        if (cardFilterValue === userInputLower || avgSmallerThanInput) {
+        if (acceptedDisplay) {
             const cardId = `card-data-${index}`;
             const cardBox = document.getElementById(cardId);
             cardBox.style.display = DisplayModes.Block;
