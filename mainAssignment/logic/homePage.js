@@ -1,7 +1,8 @@
 const MID_DAY_HOUR = 12;
+const ZEROS_TO_FILL = 2;
 const AmPmOptions = Object.freeze({
     AM: "AM",
-    PM: "PM"
+    PM: "PM",
 });
 
 const updateClock = () => {
@@ -12,8 +13,8 @@ const updateClock = () => {
     const ampm = hours >= MID_DAY_HOUR ? AmPmOptions.PM : AmPmOptions.PM;
 
     hours = hours < 10 ? `0${hours}` : hours;
-    minutes = minutes < 10 ? `0${minutes}` : minutes;
-    seconds = seconds < 10 ? `0${seconds}` : seconds;
+    minutes = minutes < 10 ? String(minutes).padStart(ZEROS_TO_FILL, "0") : minutes;
+    seconds = seconds < 10 ? String(seconds).padStart(ZEROS_TO_FILL, "0") : seconds;
 
     const currentTime = `${hours}:${minutes}:${seconds} ${ampm}`;
     document.getElementById("clock").textContent = currentTime;
@@ -24,8 +25,8 @@ const updateDate = () => {
 
     let [day, month, year] = [myDate.getDate(), myDate.getMonth() + 1, myDate.getFullYear()];
 
-    day = day < 10 ? `0${day}` : day;
-    month = month < 10 ? `0${month}` : month;
+    day = day < 10 ? String(day).padStart(ZEROS_TO_FILL, "0") : day;
+    month = month < 10 ? String(month).padStart(ZEROS_TO_FILL, "0") : month;
 
     const curDate = `${day}/${month}/${year}`;
     dateElement = document.getElementById("date");
