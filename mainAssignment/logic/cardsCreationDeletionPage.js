@@ -123,8 +123,6 @@ const saveDataFromCards = (className) => {
 const createNewCard = () => {
     let fullName = document.getElementById("full-name").value;
     const email = document.getElementById("email").value;
-    console.log(`Name: ${fullName}`);
-    console.log(`Email: ${email}`);
     const errorPara = document.getElementById("error-message-creation");
 
     if (fullName === "" || email === "") {
