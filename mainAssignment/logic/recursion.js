@@ -4,11 +4,11 @@ const calculationTypeDropdownMenu = document.getElementById("calculation-type");
 const dataLabel = document.getElementById("calculation-result");
 const AvailableAlgorithms = Object.freeze({
     Factorial: "factorial",
-    Fibonacci: "fibonacci"
+    Fibonacci: "fibonacci",
 });
 const AlgorithmTypes = Object.freeze({
     Iterative: "iterative",
-    Recursive: "recursive"
+    Recursive: "recursive",
 });
 
 const factorialIterative = (num) => {
@@ -120,7 +120,6 @@ const displayResult = () => {
                     res = factorialRecursive(userInput);
                     break;
                 default:
-                    console.log("");
             }
             break;
         case AvailableAlgorithms.Fibonacci:
@@ -132,11 +131,9 @@ const displayResult = () => {
                     res = fibonacciRecursive(userInput);
                     break;
                 default:
-                    console.log("");
             }
             break;
         default:
-            console.log("");
     }
 
     dataLabel.textContent = res;
