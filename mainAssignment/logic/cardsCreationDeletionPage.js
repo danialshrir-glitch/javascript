@@ -27,7 +27,7 @@ if (allCards) {
     count = allCards.length;
 }
 
-const createCard = (cardData, cardId) => {
+const displayCard = (cardData, cardId) => {
     let name = "",
         email = "";
 
@@ -58,10 +58,10 @@ const createCard = (cardData, cardId) => {
     cardBox.appendChild(delBtn);
 
     cardBox.addEventListener("mouseleave", () => {
-        delBtn.style.display = "none";
+        delBtn.style.display = DisplayModes.None;
     });
     cardBox.addEventListener("mouseenter", () => {
-        delBtn.style.display = "block";
+        delBtn.style.display = DisplayModes.Block;
     });
     section.appendChild(cardBox);
 };
@@ -76,7 +76,7 @@ const showAllCards = () => {
     }
 
     cards.forEach((card) => {
-        createCard(card, count);
+        displayCard(card, count);
     });
 };
 
@@ -120,7 +120,7 @@ const saveDataFromCards = (className) => {
     localStorage.setItem("cards-data", cardsDataString);
 };
 
-const createNewCard = () => {
+const createCard = () => {
     let fullName = document.getElementById("full-name").value;
     const email = document.getElementById("email").value;
     const errorPara = document.getElementById("error-message-creation");
@@ -194,4 +194,4 @@ const deleteCard = (cardId) => {
 };
 
 showAllCards();
-cardCreationButton.addEventListener("click", createNewCard);
+cardCreationButton.addEventListener("click", createCard);
