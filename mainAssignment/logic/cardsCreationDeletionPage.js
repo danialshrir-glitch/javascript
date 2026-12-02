@@ -12,7 +12,7 @@ const PEOPLE_HONORIFICS = [
     "Esq.",
     "Esquire",
 ];
-const allowedNameChars = /^[a-zA-Z 0-9\s\.\']+$/;
+const allowedNameChars = /^[a-zA-Z0-9\s\.\']+$/;
 const cardCreationButton = document.querySelector("#cards-creation-deletion-page button");
 const creationDeletionForm = document.querySelector("#cards-creation-deletion-page form");
 const boxesSection = document.getElementById("all-cards");
@@ -21,7 +21,6 @@ const CreationDeletionPageCardsFields = Object.freeze({
     Name: "name",
     Email: "email",
 });
-let count = 0;
 
 if (allCards) {
     count = allCards.length;
@@ -67,7 +66,6 @@ const displayCard = (cardData, cardId) => {
 };
 
 const showAllCards = () => {
-    count = 0;
     const storedCardsDataString = localStorage.getItem("cards-data");
     const cards = JSON.parse(storedCardsDataString);
 
@@ -75,9 +73,8 @@ const showAllCards = () => {
         return;
     }
 
-    cards.forEach((card) => {
-        displayCard(card, count);
-        count++;
+    cards.forEach((card, index) => {
+        displayCard(card, index);
     });
 };
 
@@ -150,39 +147,25 @@ const createCard = () => {
         return;
     }
 
+    let cardIdNum = 0;
+
+    const prevCardsData = JSON.parse(localStorage.getItem("cards-data"));
+
+    if (prevCardsData) {
+        cardIdNum = prevCardsData[prevCardsData.length - 1] + 1;
+    }
+
     errorPara.textContent = "";
     errorPara.style.display = DisplayModes.None;
 
-    count++;
-    const section = document.getElementById("all-cards");
-    const cardBox = document.createElement("div");
-    cardBox.classList.add("card");
-    cardBox.id = `card-${count}`;
+    const cardData = {
+        name: fullName,
+        email: email,
+    };
 
-    const nameField = document.createElement("p");
-    const emailField = document.createElement("p");
-    nameField.textContent = `Name: ${fullName}`;
-    emailField.textContent = `Email: ${email}`;
-    cardBox.appendChild(nameField);
-    cardBox.appendChild(emailField);
+    displayCard(cardData, cardIdNum);
 
-    const delBtn = document.createElement("button");
-    delBtn.classList.add("del");
-    delBtn.textContent = "X";
-
-    const cardId = cardBox.id;
-    delBtn.addEventListener("click", () => deleteCard(cardId));
-
-    cardBox.appendChild(delBtn);
-    cardBox.addEventListener("mouseleave", () => {
-        delBtn.style.display = DisplayModes.None;
-    });
-    cardBox.addEventListener("mouseenter", () => {
-        delBtn.style.display = DisplayModes.Block;
-    });
-    section.appendChild(cardBox);
-
-    const cardsClassName = cardBox.className;
+    const cardsClassName = "card";
     saveDataFromCards(cardsClassName);
 };
 
