@@ -80,6 +80,7 @@ const showAllCards = () => {
 
 const validateEmail = (email) => {
     const pattern = /^[^\s@]+@[^\s@]+\.[^/s@]+$/;
+
     return pattern.test(String(email));
 };
 
@@ -87,11 +88,13 @@ const startsWithATitle = (name) => {
     let honorific = String(name).split(" ")[0];
     const firstLetter = honorific[0];
     honorific = `${firstLetter.toUpperCase()}${honorific.slice(1)}`;
+
     return PEOPLE_HONORIFICS.some((title) => title === honorific);
 };
 
 const validateName = (name) => {
     const nameLen = String(name).length;
+    
     return nameLen >= MIN_NAME_LEN && allowedNameChars.test(name);
 };
 
