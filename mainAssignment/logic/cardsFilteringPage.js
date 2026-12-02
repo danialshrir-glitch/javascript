@@ -253,6 +253,20 @@ const displayable = (filter, cardFilterValue, userInput) => {
     }
 };
 
+const filterValue = (card, filter, userInput) => {
+    const initVal = card[filter];
+
+    if (filter === AvailableValues.Grades) {
+        return initVal.reduce((acc, a) => acc + a, 0) / initVal.length;
+    }
+
+    if (filter === AvailableValues.Address) {
+        return isNaN(userInput) ? initVal.city : initVal.houseNumber;
+    }
+
+    return initVal;
+};
+
 const filterCards = () => {
     const cards = JSON.parse(localStorage.getItem(FILTERING_PAGE_CARDS_ITEM));
 
@@ -272,15 +286,7 @@ const filterCards = () => {
     const cardsAfterFilteringArray = [];
 
     cards.forEach((card, index) => {
-        let cardFilterValue = card[filter];
-
-        if (filter === AvailableValues.Grades) {
-            cardFilterValue = cardFilterValue.reduce((acc, a) => acc + a, 0) / card[filter].length;
-        }
-
-        if (filter === AvailableValues.Address) {
-            cardFilterValue = isNaN(userInput) ? cardFilterValue.city : cardFilterValue.houseNumber;
-        }
+        const cardFilterValue = filterValue(card, filter, userInput);
 
         const acceptedDisplay = displayable(filter, cardFilterValue, userInput);
 
