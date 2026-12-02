@@ -236,10 +236,12 @@ const displayable = (filter, cardFilterValue, userInput) => {
         case AvailableValues.Age:
             const inputAge = Number(loweredUserInput);
             const cardAge = cardFilterValue;
+
             return inputAge < cardAge;
         case AvailableValues.Grades:
             const inputAvg = Number(loweredUserInput);
             const cardAvg = cardFilterValue;
+
             return inputAvg < cardAvg;
         default:
             return String(cardFilterValue) === String(loweredUserInput);
@@ -257,7 +259,7 @@ const filterCards = () => {
         div.style.display = DisplayModes.None;
     }
 
-    let filter = filteringSelect.value;
+    const filter = filteringSelect.value;
     const userInput = searchBarInput.value;
 
     cardsToFilter.forEach((card, index) => {
@@ -268,9 +270,7 @@ const filterCards = () => {
         }
 
         if (filter === AvailableValues.Address) {
-            [filter, cardFilterValue] = isNaN(userInput)
-                ? [AddressFilters.City, cardFilterValue.city]
-                : [AddressFilters.HouseNumber, cardFilterValue.houseNumber];
+            cardFilterValue = isNaN(userInput) ? cardFilterValue.city : cardFilterValue.houseNumber;
         }
 
         const acceptedDisplay = displayable(filter, cardFilterValue, userInput);
