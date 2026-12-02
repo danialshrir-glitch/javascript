@@ -102,12 +102,9 @@ const CARDS_FILTERING_PAGE = [
         },
     },
 ];
-const page = document.getElementById("cards-filtering-page");
-const form = document.getElementById("filtering-menu");
 const resetButton = document.getElementById("reset");
 const filteringSelect = document.getElementById("filter-select");
 const searchBar = document.getElementById("search-bar");
-const searchBarInput = document.getElementById("search-bar");
 const findButton = document.getElementById("find");
 const section = document.getElementById("filtered-cards");
 const reverseButton = document.getElementById("reverse");
@@ -224,7 +221,7 @@ const isAllowed = (chosenValue, userInput) => {
 
 const enableButton = () => {
     const chosenValue = filteringSelect.value;
-    const userInput = searchBarInput.value;
+    const userInput = searchBar.value;
 
     const allowed = isAllowed(chosenValue, userInput);
     findButton.disabled = !allowed;
@@ -277,7 +274,7 @@ const filterCards = () => {
     }
 
     const filter = filteringSelect.value;
-    const userInput = searchBarInput.value;
+    const userInput = searchBar.value;
 
     const cardsAfterFilteringArray = [];
 
@@ -335,7 +332,7 @@ resetButton.addEventListener("click", saveCardsData);
 
 enableButton();
 filteringSelect.addEventListener("change", enableButton);
-searchBarInput.addEventListener("input", enableButton);
+searchBar.addEventListener("input", enableButton);
 
 findButton.addEventListener("click", filterCards);
 
