@@ -120,6 +120,7 @@ const displayResult = () => {
                     res = factorialRecursive(userInput);
                     break;
                 default:
+                    return;
             }
             break;
         case AvailableAlgorithms.Fibonacci:
@@ -131,9 +132,11 @@ const displayResult = () => {
                     res = fibonacciRecursive(userInput);
                     break;
                 default:
+                    return;
             }
             break;
         default:
+            return;
     }
 
     dataLabel.textContent = res;
