@@ -208,7 +208,7 @@ const showCardsData = (cards) => {
 };
 
 const isAllowed = (chosenValue, userInput) => {
-    const pattern = /[a-zA-Z\s]+$/;
+    const pattern = /^[a-zA-Z\s]+$/;
 
     switch (chosenValue) {
         case AvailableValues.Age:
