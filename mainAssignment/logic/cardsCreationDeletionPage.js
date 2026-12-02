@@ -1,4 +1,5 @@
 const MIN_NAME_LEN = 2;
+const CARDS_DATA_ITEM_NAME = "cards-data";
 const PEOPLE_HONORIFICS = [
     "Mr.",
     "Mister",
@@ -21,10 +22,10 @@ const CreationDeletionPageCardsFields = Object.freeze({
     Name: "name",
     Email: "email",
 });
-
-if (allCards) {
-    count = allCards.length;
-}
+const StylingClasses = Object.freeze({
+    Card: "card",
+    Del: "del",
+});
 
 const displayCard = (cardData, cardId) => {
     let name = "",
@@ -40,8 +41,8 @@ const displayCard = (cardData, cardId) => {
 
     const section = document.getElementById("all-cards");
     const cardBox = document.createElement("div");
-    cardBox.classList.add("card");
-    cardBox.id = `card-${cardId}`;
+    cardBox.classList.add(StylingClasses.Card);
+    cardBox.id = `${StylingClasses.Card}-${cardId}`;
 
     const nameField = document.createElement("p");
     const emailField = document.createElement("p");
@@ -51,7 +52,7 @@ const displayCard = (cardData, cardId) => {
     cardBox.appendChild(emailField);
 
     const delBtn = document.createElement("button");
-    delBtn.classList.add("del");
+    delBtn.classList.add(StylingClasses.Del);
     delBtn.textContent = "X";
     delBtn.addEventListener("click", () => deleteCard(cardBox.id));
     cardBox.appendChild(delBtn);
@@ -66,7 +67,7 @@ const displayCard = (cardData, cardId) => {
 };
 
 const showAllCards = () => {
-    const storedCardsDataString = localStorage.getItem("cards-data");
+    const storedCardsDataString = localStorage.getItem(CARDS_DATA_ITEM_NAME);
     const cards = JSON.parse(storedCardsDataString);
 
     if (!cards) {
@@ -94,7 +95,7 @@ const startsWithATitle = (name) => {
 
 const validateName = (name) => {
     const nameLen = String(name).length;
-    
+
     return nameLen >= MIN_NAME_LEN && allowedNameChars.test(name);
 };
 
@@ -118,7 +119,7 @@ const saveDataFromCards = (className) => {
     }
 
     const cardsDataString = JSON.stringify(cardsDataArray);
-    localStorage.setItem("cards-data", cardsDataString);
+    localStorage.setItem(CARDS_DATA_ITEM_NAME, cardsDataString);
 };
 
 const createCard = () => {
@@ -152,7 +153,7 @@ const createCard = () => {
 
     let cardIdNum = 0;
 
-    const prevCardsData = JSON.parse(localStorage.getItem("cards-data"));
+    const prevCardsData = JSON.parse(localStorage.getItem(CARDS_DATA_ITEM_NAME));
 
     if (prevCardsData) {
         cardIdNum = prevCardsData[prevCardsData.length - 1] + 1;
@@ -168,7 +169,7 @@ const createCard = () => {
 
     displayCard(cardData, cardIdNum);
 
-    const cardsClassName = "card";
+    const cardsClassName = StylingClasses.Card;
     saveDataFromCards(cardsClassName);
 };
 
