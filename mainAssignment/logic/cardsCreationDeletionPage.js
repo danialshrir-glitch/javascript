@@ -13,7 +13,7 @@ const PEOPLE_HONORIFICS = [
     "Esq.",
     "Esquire",
 ];
-const allowedNameChars = /^[a-zA-Z0-9\s\.\']+$/;
+const allowedNameChars = /^[a-zA-Z\s\.\']+$/;
 const cardCreationButton = document.querySelector("#cards-creation-deletion-page button");
 const creationDeletionForm = document.querySelector("#cards-creation-deletion-page form");
 const boxesSection = document.getElementById("all-cards");
@@ -80,7 +80,7 @@ const showAllCards = () => {
 };
 
 const validateEmail = (email) => {
-    const pattern = /^[^\s@]+@[^\s@]+\.[^/s@]+$/;
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     return pattern.test(String(email));
 };
@@ -96,7 +96,7 @@ const startsWithATitle = (name) => {
 const validateName = (name) => {
     const nameLen = String(name).length;
 
-    return nameLen >= MIN_NAME_LEN && allowedNameChars.test(name);
+    return nameLen > MIN_NAME_LEN && allowedNameChars.test(name);
 };
 
 const saveDataFromCards = (className) => {
@@ -146,7 +146,7 @@ const createCard = () => {
 
     if (!validateName(fullName)) {
         errorPara.textContent =
-            "Name field is invalid. Name should be at least 2 characters long and contain only letters, spaces, dots and apostrophes.";
+            "Name field is invalid. Name should have more than 2 characters and contain only letters, spaces, dots and apostrophes.";
         errorPara.style.display = DisplayModes.Block;
         return;
     }
