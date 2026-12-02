@@ -1,5 +1,6 @@
 const MIN_NAME_LENGTH = 2;
-const cardsToFilter = [
+const FILTERING_PAGE_CARDS_ITEM = "cards-filtering-page";
+const CARDS_FILTERING_PAGE = [
     {
         age: 16,
         name: "yossi",
@@ -135,6 +136,13 @@ const AddressFilters = Object.freeze({
     HouseNumber: "houseNumber",
 });
 
+const saveCardsData = () => {
+    localStorage.setItem(FILTERING_PAGE_CARDS_ITEM, JSON.stringify(CARDS_FILTERING_PAGE));
+
+    const cards = JSON.parse(localStorage.getItem(FILTERING_PAGE_CARDS_ITEM));
+    showCardsData(cards);
+};
+
 const createFilteringPageCard = (card, section, id) => {
     const { age, name, admin, grades, address } = card;
     const { city, houseNumber } = address;
@@ -184,8 +192,6 @@ const createFilteringPageCard = (card, section, id) => {
 };
 
 const showCardsData = (cards) => {
-    let count = 0;
-
     findButton.disabled = true;
     filteringSelect.selectedIndex = 0;
     searchBar.value = "";
@@ -196,10 +202,9 @@ const showCardsData = (cards) => {
         section.removeChild(div);
     }
 
-    for (const card of cards) {
-        createFilteringPageCard(card, section, count);
-        count++;
-    }
+    cards.forEach((card, index) => {
+        createFilteringPageCard(card, section, index);
+    });
 };
 
 const isAllowed = (chosenValue, userInput) => {
@@ -249,7 +254,9 @@ const displayable = (filter, cardFilterValue, userInput) => {
 };
 
 const filterCards = () => {
-    if (!cardsToFilter) {
+    const cards = JSON.parse(localStorage.getItem(FILTERING_PAGE_CARDS_ITEM));
+
+    if (!cards) {
         return;
     }
 
@@ -262,7 +269,9 @@ const filterCards = () => {
     const filter = filteringSelect.value;
     const userInput = searchBarInput.value;
 
-    cardsToFilter.forEach((card, index) => {
+    const cardsAfterFilteringArray = [];
+
+    cards.forEach((card, index) => {
         let cardFilterValue = card[filter];
 
         if (filter === AvailableValues.Grades) {
@@ -279,12 +288,17 @@ const filterCards = () => {
             const cardId = `card-data-${index}`;
             const cardBox = document.getElementById(cardId);
             cardBox.style.display = DisplayModes.Block;
+            cardsAfterFilteringArray.push(card);
         }
     });
+
+    localStorage.setItem(FILTERING_PAGE_CARDS_ITEM, JSON.stringify(cardsAfterFilteringArray));
 };
 
 const reverseCards = () => {
-    if (!cardsToFilter) {
+    const cards = JSON.parse(localStorage.getItem(FILTERING_PAGE_CARDS_ITEM));
+
+    if (!cards) {
         return;
     }
 
@@ -294,46 +308,28 @@ const reverseCards = () => {
         section.removeChild(div);
     }
 
-    const reversedCards = cardsToFilter.toReversed();
-    let count = 0;
+    const reversed = cards.toReversed();
+    localStorage.setItem(FILTERING_PAGE_CARDS_ITEM, JSON.stringify(reversed));
 
-    for (const card of reversedCards) {
-        createFilteringPageCard(card, section, count);
-    }
+    showCardsData(reversed);
 };
 
 const sortCards = () => {
-    if (!cardsToFilter) {
+    const cards = JSON.parse(localStorage.getItem(FILTERING_PAGE_CARDS_ITEM));
+
+    if (!cards) {
         return;
     }
 
-    const namesAndIds = [];
+    cards.sort((a, b) => a.name.localeCompare(b.name));
 
-    cardsToFilter.forEach((card, index) => {
-        const cardNameAndId = {
-            name: card.name,
-            id: index,
-        };
-        namesAndIds.push(cardNameAndId);
-    });
+    localStorage.setItem(FILTERING_PAGE_CARDS_ITEM, JSON.stringify(cards));
 
-    namesAndIds.sort((a, b) => a.name.localeCompare(b.name));
-
-    const allDivs = section.querySelectorAll("div");
-
-    for (const div of allDivs) {
-        section.removeChild(div);
-    }
-
-    for (const nameAndId of namesAndIds) {
-        const cardId = nameAndId.id;
-        const card = cardsToFilter[cardId];
-        createFilteringPageCard(card, section, cardId);
-    }
+    showCardsData(cards);
 };
 
-showCardsData(cardsToFilter);
-resetButton.addEventListener("click", () => showCardsData(cardsToFilter));
+saveCardsData();
+resetButton.addEventListener("click", saveCardsData);
 
 enableButton();
 filteringSelect.addEventListener("change", enableButton);
