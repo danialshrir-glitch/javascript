@@ -1,5 +1,5 @@
 const MIN_NAME_LEN = 2;
-const peopleHonorifics = [
+const PEOPLE_HONORIFICS = [
     "Mr.",
     "Mister",
     "Mrs.",
@@ -67,7 +67,7 @@ const displayCard = (cardData, cardId) => {
 };
 
 const showAllCards = () => {
-    let count = 0;
+    count = 0;
     const storedCardsDataString = localStorage.getItem("cards-data");
     const cards = JSON.parse(storedCardsDataString);
 
@@ -77,6 +77,7 @@ const showAllCards = () => {
 
     cards.forEach((card) => {
         displayCard(card, count);
+        count++;
     });
 };
 
@@ -89,7 +90,7 @@ const startsWithATitle = (name) => {
     let honorific = String(name).split(" ")[0];
     const firstLetter = honorific[0];
     honorific = `${firstLetter.toUpperCase()}${honorific.slice(1)}`;
-    return peopleHonorifics.some((title) => title === honorific);
+    return PEOPLE_HONORIFICS.some((title) => title === honorific);
 };
 
 const validateName = (name) => {
