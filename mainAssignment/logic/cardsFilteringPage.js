@@ -266,7 +266,7 @@ const filterCards = () => {
         let cardFilterValue = card[filter];
 
         if (filter === AvailableValues.Grades) {
-            cardFilterValue = cardFilterValue.reduce((acc, a) => acc + a, 0) / card[filter].length + 1;
+            cardFilterValue = cardFilterValue.reduce((acc, a) => acc + a, 0) / card[filter].length;
         }
 
         if (filter === AvailableValues.Address) {
