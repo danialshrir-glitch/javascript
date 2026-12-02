@@ -129,13 +129,6 @@ const AddressFilters = Object.freeze({
     HouseNumber: "houseNumber",
 });
 
-const saveCardsData = () => {
-    localStorage.setItem(FILTERING_PAGE_CARDS_ITEM, JSON.stringify(CARDS_FILTERING_PAGE));
-
-    const cards = JSON.parse(localStorage.getItem(FILTERING_PAGE_CARDS_ITEM));
-    showCardsData(cards);
-};
-
 const createFilteringPageCard = (card, section, id) => {
     const { age, name, admin, grades, address } = card;
     const { city, houseNumber } = address;
@@ -184,16 +177,27 @@ const createFilteringPageCard = (card, section, id) => {
     section.appendChild(cardBox);
 };
 
-const showCardsData = (cards) => {
-    findButton.disabled = true;
-    filteringSelect.selectedIndex = 0;
-    searchBar.value = "";
+const saveCardsData = () => {
+    localStorage.setItem(FILTERING_PAGE_CARDS_ITEM, JSON.stringify(CARDS_FILTERING_PAGE));
 
+    const cards = JSON.parse(localStorage.getItem(FILTERING_PAGE_CARDS_ITEM));
+    showCardsData(cards);
+};
+
+const removeAllDivs = () => {
     const allDivs = section.querySelectorAll("div");
 
     for (const div of allDivs) {
         section.removeChild(div);
     }
+};
+
+const showCardsData = (cards) => {
+    findButton.disabled = true;
+    filteringSelect.selectedIndex = 0;
+    searchBar.value = "";
+
+    removeAllDivs();
 
     cards.forEach((card, index) => {
         createFilteringPageCard(card, section, index);
@@ -267,11 +271,7 @@ const filterCards = () => {
         return;
     }
 
-    const allDivs = section.querySelectorAll("div");
-
-    for (const div of allDivs) {
-        div.style.display = DisplayModes.None;
-    }
+    removeAllDivs();
 
     const filter = filteringSelect.value;
     const userInput = searchBar.value;
@@ -301,12 +301,8 @@ const reverseCards = () => {
         return;
     }
 
-    const allDivs = section.querySelectorAll("div");
-
-    for (const div of allDivs) {
-        section.removeChild(div);
-    }
-
+    removeAllDivs();
+    
     const reversed = cards.toReversed();
     localStorage.setItem(FILTERING_PAGE_CARDS_ITEM, JSON.stringify(reversed));
 
