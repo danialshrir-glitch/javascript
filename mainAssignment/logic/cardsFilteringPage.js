@@ -167,12 +167,7 @@ const createFilteringPageCard = (card, section, id) => {
 
     houseNumberField.textContent = `House Number: ${houseNumber}`;
 
-    cardBox.appendChild(ageField);
-    cardBox.appendChild(nameField);
-    cardBox.appendChild(adminField);
-    cardBox.appendChild(gradesField);
-    cardBox.appendChild(cityField);
-    cardBox.appendChild(houseNumberField);
+    cardBox.append(ageField, nameField, adminField, gradesField, cityField, houseNumberField);
 
     section.appendChild(cardBox);
 };
@@ -187,9 +182,9 @@ const saveCardsData = () => {
 const removeAllDivs = () => {
     const allDivs = section.querySelectorAll("div");
 
-    for (const div of allDivs) {
+    allDivs.forEach((div) => {
         section.removeChild(div);
-    }
+    });
 };
 
 const showCardsData = (cards) => {
@@ -302,7 +297,7 @@ const reverseCards = () => {
     }
 
     removeAllDivs();
-    
+
     const reversed = cards.toReversed();
     localStorage.setItem(FILTERING_PAGE_CARDS_ITEM, JSON.stringify(reversed));
 
