@@ -116,7 +116,7 @@ const IsAdminOptions = Object.freeze({
     Yes: "Yes",
     No: "No",
 });
-const IsAdminRealValues = Object.freeze({
+const IsAdminValues = Object.freeze({
     True: "true",
     False: "false",
 });
@@ -126,10 +126,6 @@ const AvailableValues = Object.freeze({
     Admin: "admin",
     Grades: "grades",
     Address: "address",
-});
-const IsAdminValues = Object.freeze({
-    True: "true",
-    False: "false",
 });
 const AddressFilters = Object.freeze({
     City: "city",
@@ -216,7 +212,7 @@ const isAllowed = (chosenValue, userInput) => {
         case AvailableValues.Name:
             return userInput.length >= MIN_NAME_LENGTH && userInput.match(pattern);
         case AvailableValues.Admin:
-            return userInput === IsAdminRealValues.True || userInput === IsAdminRealValues.False;
+            return userInput === IsAdminValues.True || userInput === IsAdminValues.False;
         case AvailableValues.Grades:
             return userInput !== "" && !isNaN(Number(userInput));
         case AvailableValues.Address:
