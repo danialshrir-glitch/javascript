@@ -54,7 +54,7 @@ const displayCard = (cardData, cardId) => {
     const delBtn = document.createElement("button");
     delBtn.classList.add(StylingClasses.Del);
     delBtn.textContent = "X";
-    delBtn.addEventListener("click", () => deleteCard(cardBox.id));
+    delBtn.addEventListener("click", () => deleteCard(cardBox));
     cardBox.appendChild(delBtn);
 
     cardBox.addEventListener("mouseleave", () => {
@@ -130,6 +130,7 @@ const createCard = () => {
     if (fullName === "" || email === "") {
         errorPara.textContent = "Not all fields are filled. Please enter input to both fields.";
         errorPara.style.display = DisplayModes.Block;
+
         return;
     }
 
@@ -141,6 +142,7 @@ const createCard = () => {
     if (!validateEmail(email)) {
         errorPara.textContent = "Email field is invalid. Please enter a valid email address.";
         errorPara.style.display = DisplayModes.Block;
+
         return;
     }
 
@@ -148,6 +150,7 @@ const createCard = () => {
         errorPara.textContent =
             "Name field is invalid. Name should have more than 2 characters and contain only letters, spaces, dots and apostrophes.";
         errorPara.style.display = DisplayModes.Block;
+
         return;
     }
 
@@ -173,10 +176,9 @@ const createCard = () => {
     saveDataFromCards(cardsClassName);
 };
 
-const deleteCard = (cardId) => {
-    const requestedCard = document.getElementById(cardId);
-    const cardClassName = requestedCard.className;
-    requestedCard.remove();
+const deleteCard = (cardBox) => {
+    const cardClassName = cardBox.className;
+    cardBox.remove();
 
     saveDataFromCards(cardClassName);
 };
