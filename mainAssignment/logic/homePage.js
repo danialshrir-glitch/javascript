@@ -10,7 +10,7 @@ const updateClock = () => {
 
     let [hours, minutes, seconds] = [myDate.getHours(), myDate.getMinutes(), myDate.getSeconds()];
 
-    const ampm = hours >= MID_DAY_HOUR ? AmPmOptions.PM : AmPmOptions.PM;
+    const ampm = hours >= MID_DAY_HOUR ? AmPmOptions.PM : AmPmOptions.AM;
 
     hours = hours < 10 ? `0${hours}` : hours;
     minutes = minutes < 10 ? String(minutes).padStart(ZEROS_TO_FILL, "0") : minutes;
