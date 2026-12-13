@@ -130,6 +130,7 @@ const encryptDectryptInput = (btn) => {
         encryptionLabel.style.display = DisplayModes.None;
         userInputField.style.display = DisplayModes.Block;
         shiftingsNumber.style.display = DisplayModes.Block;
+        
         return;
     }
 
@@ -139,18 +140,21 @@ const encryptDectryptInput = (btn) => {
     if (!shiftsNumber) {
         errorLabel.textContent = "No shifts number was entered.";
         errorLabel.style.display = DisplayModes.Block;
+
         return;
     }
 
     if (shiftsNumber < 0) {
         errorLabel.textContent = "Number should not be negative (smaller than 0).";
         errorLabel.style.display = DisplayModes.Block;
+
         return;
     }
 
     if (inputString === "") {
         errorLabel.textContent = "No text was entered to encrpt/decrypt.";
         errorLabel.style.display = DisplayModes.Block;
+
         return;
     }
 
