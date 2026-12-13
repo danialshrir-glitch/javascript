@@ -1,4 +1,3 @@
-const MIN_NAME_LENGTH = 2;
 const FILTERING_PAGE_CARDS_ITEM = "cards-filtering-page";
 const CARDS_FILTERING_PAGE = [
     {
@@ -206,7 +205,7 @@ const isAllowed = (chosenValue, userInput) => {
         case AvailableValues.Age:
             return userInput !== "" && !isNaN(Number(userInput));
         case AvailableValues.Name:
-            return userInput.length >= MIN_NAME_LENGTH && userInput.match(pattern);
+            return userInput.length >= MIN_NAME_LEN && userInput.match(pattern);
         case AvailableValues.Admin:
             return userInput === IsAdminValues.True || userInput === IsAdminValues.False;
         case AvailableValues.Grades:
