@@ -266,8 +266,6 @@ const filterCards = () => {
         return;
     }
 
-    removeAllDivs();
-
     const filter = filteringSelect.value;
     const userInput = searchBar.value;
 
@@ -281,12 +279,15 @@ const filterCards = () => {
         if (acceptedDisplay) {
             const cardId = `card-data-${index}`;
             const cardBox = document.getElementById(cardId);
-            cardBox.style.display = DisplayModes.Block;
             cardsAfterFilteringArray.push(card);
         }
     });
 
-    localStorage.setItem(FILTERING_PAGE_CARDS_ITEM, JSON.stringify(cardsAfterFilteringArray));
+    removeAllDivs();
+
+    cardsAfterFilteringArray.forEach((card, index) => {
+        createFilteringPageCard(card, section, index);
+    });
 };
 
 const reverseCards = () => {
@@ -299,6 +300,7 @@ const reverseCards = () => {
     removeAllDivs();
 
     const reversed = cards.toReversed();
+    
     localStorage.setItem(FILTERING_PAGE_CARDS_ITEM, JSON.stringify(reversed));
 
     showCardsData(reversed);
