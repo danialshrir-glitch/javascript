@@ -42,7 +42,6 @@ const displayCard = (cardData, cardId) => {
     const section = document.getElementById("all-cards");
     const cardBox = document.createElement("div");
     cardBox.classList.add(StylingClasses.Card);
-    cardBox.id = `${StylingClasses.Card}-${cardId}`;
 
     const nameField = document.createElement("p");
     const emailField = document.createElement("p");
@@ -154,14 +153,6 @@ const createCard = () => {
         return;
     }
 
-    let cardIdNum = 0;
-
-    const prevCardsData = JSON.parse(localStorage.getItem(CARDS_DATA_ITEM_NAME));
-
-    if (prevCardsData) {
-        cardIdNum = prevCardsData[prevCardsData.length - 1] + 1;
-    }
-
     errorPara.textContent = "";
     errorPara.style.display = DisplayModes.None;
 
@@ -170,7 +161,7 @@ const createCard = () => {
         email: email,
     };
 
-    displayCard(cardData, cardIdNum);
+    displayCard(cardData);
 
     const cardsClassName = StylingClasses.Card;
     saveDataFromCards(cardsClassName);
