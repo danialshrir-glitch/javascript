@@ -27,7 +27,7 @@ const StylingClasses = Object.freeze({
     Del: "del",
 });
 
-const displayCard = (cardData, cardId) => {
+const displayCard = (cardData) => {
     let name = "",
         email = "";
 

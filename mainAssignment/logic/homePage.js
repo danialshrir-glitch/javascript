@@ -29,7 +29,8 @@ const updateDate = () => {
     month = month < 10 ? String(month).padStart(ZEROS_TO_FILL, "0") : month;
 
     const curDate = `${day}/${month}/${year}`;
-    dateElement = document.getElementById("date");
+    
+    const dateElement = document.getElementById("date");
     dateElement.textContent = curDate;
 };
 
