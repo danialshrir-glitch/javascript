@@ -276,8 +276,6 @@ const filterCards = () => {
         const acceptedDisplay = displayable(filter, cardFilterValue, userInput);
 
         if (acceptedDisplay) {
-            const cardId = `card-data-${index}`;
-            const cardBox = document.getElementById(cardId);
             cardsAfterFilteringArray.push(card);
         }
     });
